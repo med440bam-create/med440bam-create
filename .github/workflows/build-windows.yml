@@ -1,0 +1,41 @@
+name: Build CES Opportunity Hunter for Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "app.py"
+      - "ces_hunter/**"
+      - "launcher.py"
+      - "pyproject.toml"
+      - ".github/workflows/build-windows.yml"
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install streamlit ddgs requests beautifulsoup4 pyinstaller
+      - name: Build portable executable
+        run: |
+          pyinstaller --noconfirm --clean --onefile --name CES_Opportunity_Hunter --collect-all streamlit --collect-all altair --collect-all pydeck --collect-all tornado --collect-all watchdog --collect-all ddgs launcher.py
+      - name: Include app and data files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/app
+          Copy-Item app.py dist/app/
+          Copy-Item ces_hunter dist/app/ -Recurse
+          Copy-Item README.md dist/app/
+          Compress-Archive -Path dist/CES_Opportunity_Hunter.exe,dist/app -DestinationPath CES_Opportunity_Hunter_Windows.zip -Force
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: CES_Opportunity_Hunter_Windows
+          path: CES_Opportunity_Hunter_Windows.zip
+          retention-days: 14
