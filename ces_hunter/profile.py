@@ -1,0 +1,4 @@
+from __future__ import annotations
+import copy
+DEFAULT_PROFILE={"age":21,"country_of_residence":"France","duration_min_months":6,"duration_max_months":12,"departure_window_min_months":6,"departure_window_max_months":12,"english_level":"B1 (intermédiaire)","education":"BUT Techniques de commercialisation","experience":["Relation client chez Only Assurance","Bénévolat à Djibouti"],"priority_countries":["Ireland","Malta","Netherlands","Denmark","Sweden","Finland"],"other_regions":["Europe","Amérique","Asie"],"themes":["sport","education","social","humanitarian","communication","marketing","animal welfare","animal protection"],"funding_requirements":["accommodation","food","travel","pocket money","insurance"],"exclude_participation_fees":True}
+def get_profile()->dict: return copy.deepcopy(DEFAULT_PROFILE)
