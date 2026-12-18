@@ -24,7 +24,7 @@ jobs:
           pip install streamlit ddgs requests beautifulsoup4 pyinstaller
       - name: Build portable executable
         run: |
-          pyinstaller --noconfirm --clean --onefile --name CES_Opportunity_Hunter --collect-all streamlit --collect-all altair --collect-all pydeck --collect-all tornado --collect-all watchdog --collect-all ddgs launcher.py
+          pyinstaller --noconfirm --clean --onefile --name CES_Opportunity_Hunter --collect-all streamlit --collect-all altair --collect-all pydeck --collect-all tornado --collect-all watchdog --collect-all ddgs --add-data "app.py;." --add-data "ces_hunter;ces_hunter" launcher.py
       - name: Include app and data files
         shell: pwsh
         run: |
